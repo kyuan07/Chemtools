@@ -2,7 +2,14 @@
 
 Chemistry calculators written in C++: molar mass, concentration from mass, mass from concentration, and molarity/volume from weight percentage (with a database of common stock solution densities).
 
-Runs in the browser via WebAssembly: **https://projects.kyuan.ca/chemtools/** (all calculations run locally, nothing is uploaded).
+Runs in the browser via WebAssembly: **https://projects.kyuan.ca/chemtools/**.
+
+## Installation
+
+Android: open **https://projects.kyuan.ca/chemtools/** in **Google Chrome**. Click "More", then click "Install and create shortcut" and finally "Install".
+
+iOS: open **https://projects.kyuan.ca/chemtools/** in **Safari**. Click "More" (Hamburger menu), then "Share". Scroll down to the list of options, then tap "Add to Home Screen". Turn on "Open as Web App" and then tap "Add".
+
 
 ## Build
 

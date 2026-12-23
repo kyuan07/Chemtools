@@ -1,0 +1,5 @@
+build*/
+site/
+.wrangler/
+node_modules/
+.vite/

@@ -1,0 +1,19 @@
+{
+  "HCl":     [{"percent": 25, "density": 1.124}, {"percent": 32, "density": 1.159}, {"percent": 35, "density": 1.174}, {"percent": 36, "density": 1.179}, {"percent": 37, "density": 1.184}],
+  "H2SO4":   [{"percent": 95, "density": 1.834}, {"percent": 96, "density": 1.835}, {"percent": 98, "density": 1.836}],
+  "HNO3":    [{"percent": 65, "density": 1.391}, {"percent": 68, "density": 1.405}, {"percent": 69, "density": 1.409}, {"percent": 70, "density": 1.413}],
+  "H3PO4":   [{"percent": 75, "density": 1.579}, {"percent": 85, "density": 1.685}],
+  "CH3COOH": [{"percent": 80, "density": 1.070}, {"percent": 99.7, "density": 1.050}, {"percent": 100, "density": 1.049}],
+  "HCOOH":   [{"percent": 98, "density": 1.218}],
+  "HF":      [{"percent": 40, "density": 1.128}, {"percent": 48, "density": 1.155}],
+  "HBr":     [{"percent": 48, "density": 1.487}],
+  "HI":      [{"percent": 57, "density": 1.701}],
+  "HClO4":   [{"percent": 60, "density": 1.539}, {"percent": 70, "density": 1.664}],
+
+  "NH3":     [{"percent": 25, "density": 0.907}, {"percent": 28, "density": 0.898}, {"percent": 30, "density": 0.892}],
+  "NaOH":    [{"percent": 30, "density": 1.328}, {"percent": 32, "density": 1.349}, {"percent": 50, "density": 1.525}],
+  "KOH":     [{"percent": 45, "density": 1.456}, {"percent": 50, "density": 1.514}],
+
+  "H2O2":    [{"percent": 3, "density": 1.007}, {"percent": 30, "density": 1.112}, {"percent": 35, "density": 1.132}, {"percent": 50, "density": 1.196}],
+  "CH2O":    [{"percent": 37, "density": 1.083}]
+}

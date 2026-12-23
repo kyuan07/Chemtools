@@ -6,9 +6,21 @@ Runs in the browser via WebAssembly: **https://projects.kyuan.ca/chemtools/**.
 
 ## Installation
 
-Android: open **https://projects.kyuan.ca/chemtools/** in **Google Chrome**. Click "More", then click "Install and create shortcut" and finally "Install".
+Android: 
 
-iOS: open **https://projects.kyuan.ca/chemtools/** in **Safari**. Click "More" (Hamburger menu), then "Share". Scroll down to the list of options, then tap "Add to Home Screen". Turn on "Open as Web App" and then tap "Add".
+- Open **https://projects.kyuan.ca/chemtools/** in **Google Chrome**. 
+- Tap **More**
+- Tap **Install and create shortcut** 
+- Tap **Install**
+
+iOS: 
+
+- Open **https://projects.kyuan.ca/chemtools/** in **Safari**. 
+- Tap **More** (Hamburger menu) **→ Share** 
+- Scroll down to the list of options
+- Tap **Add to Home Screen**
+- Turn on **Open as Web App**
+- Tap **Add**
 
 
 ## Build
@@ -27,6 +39,36 @@ emcmake cmake -B build-wasm && cmake --build build-wasm
 bash scripts/build-site.sh
 cd site && python -m http.server   # open http://localhost:8000/chemtools/
 ```
+
+## Usage
+
+You can generally use the terminal version of the app by simply following the build instructions as described above. If you do not wish to compile yourself, a .zip is available in the releases page.
+
+### Windows:
+Download the .zip file labelled Windows-x64. Then unzip and run the exe **from the folder**. Do not remove the .exe file from the folder, as the file needs the directory to function. 
+
+Windows will likely complain about it not being safe as it is an unsigned executable. You can get by this by clicking **More info → Run anyway**.
+
+### Linux:
+Download the .zip file labelled Linux. In your terminal run:
+``` bash
+#Replace FOLDER with the path you downloaded to, e.g. ~/Downloads
+cd FOLDER && unzip Chemtools-Linux.zip
+```
+Now you should have a folder in the same directory named Chemtools-Linux. Go into the folder with 
+``` bash
+cd Chemtools-Linux
+```
+Then run the file with 
+``` bash
+./chemtools
+```
+There is a possibility that you may need to give the file execute permissions. If the console says that you do not have permission to run the file, type:
+``` bash
+chmod u+x ./chemtools
+```
+Then rerun the command to run it.
+
 
 ## Database
 

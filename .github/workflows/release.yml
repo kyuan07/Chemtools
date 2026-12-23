@@ -1,0 +1,73 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]          # runs when you push a tag starting with v, e.g. v0.1.0
+  workflow_dispatch:      # also allows a manual test run from the Actions tab
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          cmake -B build -DCMAKE_CXX_COMPILER=g++-14  -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static-libstdc++ -static-libgcc"
+          cmake --build build
+      - name: Package
+        run: |
+          mkdir Chemtools-Linux
+          cp build/chemtools Chemtools-Linux/
+          cp -r data Chemtools-Linux/
+          zip -r Chemtools-Linux.zip Chemtools-Linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: Chemtools-Linux.zip
+
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}  # run commands in MSYS2's bash instead of PowerShell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            zip
+      - name: Build
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static" -G Ninja
+          cmake --build build
+      - name: Package
+        run: |
+          mkdir Chemtools-Windows-x64
+          cp build/chemtools.exe Chemtools-Windows-x64/
+          cp -r data Chemtools-Windows-x64/
+          zip -r Chemtools-Windows-x64.zip Chemtools-Windows-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: Chemtools-Windows-x64.zip
+
+  release:
+    needs: [build-linux, build-windows]          # waits for both builds
+    if: startsWith(github.ref, 'refs/tags/')     # only for real tags, not test runs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write                            # allowed to create releases
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true                   # put both zips in one folder
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Chemtools-Linux.zip
+            Chemtools-Windows-x64.zip
+          generate_release_notes: true           # GitHub writes a list of changes

@@ -1,0 +1,10 @@
+{
+  // Static site only (no Worker script): serves the files in ./site
+  "name": "chemtools",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./site" },
+  // files live in site/chemtools/, so they are served at /chemtools/...
+  "routes": [
+    { "pattern": "projects.kyuan.ca/chemtools*", "zone_name": "kyuan.ca" }
+  ]
+}

@@ -36,15 +36,18 @@ fi
 cp "$ROOT/pwa/manifest.webmanifest" .
 cp -r "$ROOT/pwa/icons" .
 
-# add the manifest, home screen icon and service worker registration to <head>
+# add the manifest, home screen icon, service worker registration and saved light/dark choice to <head>
 [[ $(grep -o '</head>' index.html | wc -l) -eq 1 ]] || { echo "ERROR: expected exactly one </head> in index.html" >&2; exit 1; }
 HEAD_TAGS="<link rel=\"manifest\" href=\"/$BASE/manifest.webmanifest\">\
 <link rel=\"apple-touch-icon\" href=\"/$BASE/icons/apple-touch-icon.png\">\
-<meta name=\"theme-color\" content=\"#ffffff\">\
+<meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\" content=\"#f8f9fa\">\
+<meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#212529\">\
 <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\
 <meta name=\"mobile-web-app-capable\" content=\"yes\">\
 <meta name=\"apple-mobile-web-app-title\" content=\"Chemtools\">\
-<script>if(\"serviceWorker\" in navigator)addEventListener(\"load\",()=>navigator.serviceWorker.register(\"/$BASE/sw.js\"))</script>"
+<script>if(\"serviceWorker\" in navigator)addEventListener(\"load\",()=>navigator.serviceWorker.register(\"/$BASE/sw.js\"))</script>\
+<script>try{var t=localStorage.getItem(\"theme\");if([\"light\",\"dark\"].indexOf(t)>=0){document.documentElement.dataset.theme=t;document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=t==\"dark\"?\"#212529\":\"#f8f9fa\"})}}catch(e){}</script>"
+[[ "$HEAD_TAGS" != *"|"* ]] || { echo "ERROR: HEAD_TAGS must not contain | (it is the sed separator below)" >&2; exit 1; }
 sed -i "s|</head>|${HEAD_TAGS}</head>|" index.html   # | as separator: the tags contain # and /
 
 # service worker: list every file to save offline + a version that changes whenever any file changes

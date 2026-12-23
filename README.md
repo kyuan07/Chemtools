@@ -23,7 +23,9 @@ cd site && python -m http.server   # open http://localhost:8000/chemtools/
 
 ## Database
 
-Following grades of substances are listed in the database:
+This program also contains a databse of different grades of substances and their densities. This is used for calculating the molarities and/or the stock volume needed to create a solution based off of w/w percentages. When using the terminal version of the program, if the given grade matches one in the database, the program should skip the input of density, on the web version, the density input can be left empty to use the saved data.
+
+ Following grades of substances are listed in the database:
 
 \
 HCl: 25%, 32%, 35%, 36%, 37%\

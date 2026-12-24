@@ -16,7 +16,7 @@ using Table = std::map<std::string, std::vector<Grade>>;
 
 Table load(const std::string& path){ //no comments because fuck you future me i hate you kys
     std::ifstream file(path);
-    if (!file) throw std::runtime_error(std::format("Cant open file {}", path));
+    if (!file) throw std::runtime_error(std::format("Can't open file {}", path));
     nlohmann::json data = nlohmann::json::parse(file);
     Table table;
     for (auto& [formula, grades] : data.items()){

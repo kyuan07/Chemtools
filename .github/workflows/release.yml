@@ -55,8 +55,20 @@ jobs:
           name: windows
           path: Chemtools-Windows-x64.zip
 
+  build-wheels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pypa/cibuildwheel@v4.4.0
+        env:
+          CIBW_BUILD: "cp31?-manylinux_x86_64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels
+          path: wheelhouse/*.whl
+
   release:
-    needs: [build-linux, build-windows]          # waits for both builds
+    needs: [build-linux, build-windows, build-wheels]          # waits for both builds
     if: startsWith(github.ref, 'refs/tags/')     # only for real tags, not test runs
     runs-on: ubuntu-latest
     permissions:
@@ -70,4 +82,5 @@ jobs:
           files: |
             Chemtools-Linux.zip
             Chemtools-Windows-x64.zip
+            *.whl
           generate_release_notes: true           # GitHub writes a list of changes

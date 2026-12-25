@@ -11,3 +11,6 @@ readme = "README.md"
 
 [tool.scikit-build]
 wheel.packages = ["python/chemtools"]
+
+[tool.cibuildwheel]
+test-command = "python -c \"import chemtools; chemtools.get_density('HCl', 37)\""

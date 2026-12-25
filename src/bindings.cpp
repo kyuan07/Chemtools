@@ -21,7 +21,7 @@ Result safe_concentration(std::string f, std::string m, std::string V) {
 }
 
 Result safe_mass(std::string f, std::string c, std::string V) {
-    try { return {true, mass(V, f, c), ""}; }
+    try { return {true, mass(f, c, V), ""}; }
     catch (const std::exception& e) {return {(false), 0, e.what()}; }
 }
 
@@ -35,7 +35,7 @@ Result safe_ww_to_volume(std::string f, double p, double rho, std::string c, std
 }
 
 Result safe_ww_to_mol(std::string f, double p, double rho) {
-    try { return {true, ww_to_mol(f, rho, p), ""}; }
+    try { return {true, ww_to_mol(f, p, rho), ""}; }
     catch (const std::exception& e) {return {(false), 0, e.what()}; }
 }
 

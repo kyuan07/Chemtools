@@ -9,6 +9,14 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # all .cpp files in src/ are picked up automatically
 file(GLOB SOURCES CONFIGURE_DEPENDS src/*.cpp)
 list(FILTER SOURCES EXCLUDE REGEX "(main|bindings)\\.cpp$")   # shared code only
+if(SKBUILD)
+    find_package(Python 3.10 REQUIRED COMPONENTS Interpreter Development.Module)
+    find_package(nanobind CONFIG REQUIRED)
+    nanobind_add_module(_core ${SOURCES} src/python_bindings.cpp)
+    target_include_directories(_core PRIVATE include)
+    install(TARGETS _core LIBRARY DESTINATION chemtools)
+    install(FILES  data/stock_densities.json DESTINATION chemtools/data)
+else()
 
 if(EMSCRIPTEN)
     add_executable(chemtools ${SOURCES} src/bindings.cpp)
@@ -44,4 +52,5 @@ if(EMSCRIPTEN)
         "--embed-file=${CMAKE_SOURCE_DIR}/data@/data")
     # uncomment to get a browser page instead of a Node script:
     # set(CMAKE_EXECUTABLE_SUFFIX ".html")
+endif()
 endif()

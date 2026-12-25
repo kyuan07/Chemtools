@@ -1,0 +1,16 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "nanobind>=2.0"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "Chemtools"
+version = "0.1.0"
+requires-python = ">=3.10"  
+description = "A multifunctional chemistry calculator"
+readme = "README.md"
+
+[tool.scikit-build]
+wheel.packages = ["python/chemtools"]
+
+[tool.cibuildwheel]
+test-command = "python -c \"import chemtools; chemtools.get_density('HCl', 37)\""

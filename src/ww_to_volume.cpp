@@ -9,7 +9,7 @@
 
 double ww_to_volume(const std::string f, const double& percentage, double rho, const std::string& c, const std::string& V){
     double target_concentration = si_units(c, "M");
-    double start_concentration = ww_to_mol(f, rho, percentage);
+    double start_concentration = ww_to_mol(f, percentage, rho);
     return si_units(V, "L") * target_concentration / start_concentration * 1000;
 }
 
@@ -29,7 +29,7 @@ void run_ww_to_volume(){
     std::getline(std::cin >> std::ws, c);
     c = add_default_unit(c, "M");
     if (si_units(c, "M") <= 0) throw std::runtime_error(std::format("Target concentration must be nonzero"));
-    if (si_units(c, "M") > ww_to_mol(f, rho, percentage)) throw std::runtime_error(std::format("Target concentration higher than the stock concentration ({:.3f}M)", ww_to_mol(f, rho, percentage)));
+    if (si_units(c, "M") > ww_to_mol(f, percentage, rho)) throw std::runtime_error(std::format("Target concentration higher than the stock concentration ({:.3f}M)", ww_to_mol(f, rho, percentage)));
     
     std::print("Target volume (Default unit: L): ");
     std::string V;

@@ -27,8 +27,14 @@ Table load(const std::string& path){ //no comments because fuck you future me i 
     return table;
 }
 
+static std::string density_path = "data/stock_densities.json";
+
+void set_density_path(const std::string& set_path){
+    density_path = set_path;
+}
+
 const Table& densities(){
-    static Table densities_data = load("data/stock_densities.json");
+    static Table densities_data = load(density_path);
     return densities_data;
 }
 

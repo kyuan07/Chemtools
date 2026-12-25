@@ -55,8 +55,25 @@ jobs:
           name: windows
           path: Chemtools-Windows-x64.zip
 
+  build-wheels:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pypa/cibuildwheel@v4.4.0
+        env:
+          CIBW_BUILD: "cp31?-manylinux_x86_64 cp31?-win_amd64 cp31?-macosx_arm64"
+          MACOSX_DEPLOYMENT_TARGET: "13.3"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}
+          path: wheelhouse/*.whl
+
   release:
-    needs: [build-linux, build-windows]          # waits for both builds
+    needs: [build-linux, build-windows, build-wheels]   # waits for all builds
     if: startsWith(github.ref, 'refs/tags/')     # only for real tags, not test runs
     runs-on: ubuntu-latest
     permissions:
@@ -64,10 +81,18 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          merge-multiple: true                   # put both zips in one folder
+          merge-multiple: true                   # put everything in one folder
+
+      - name: Bundle wheels
+        run: |
+          mkdir Chemtools-Python
+          mv *.whl Chemtools-Python/
+          zip -r Chemtools-Python.zip Chemtools-Python
+
       - uses: softprops/action-gh-release@v2
         with:
           files: |
             Chemtools-Linux.zip
             Chemtools-Windows-x64.zip
+            Chemtools-Python.zip
           generate_release_notes: true           # GitHub writes a list of changes

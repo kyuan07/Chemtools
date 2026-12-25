@@ -21,7 +21,7 @@ Result safe_concentration(std::string f, std::string m, std::string V) {
 }
 
 Result safe_mass(std::string f, std::string c, std::string V) {
-    try { return {true, mass(f, V, c), ""}; }
+    try { return {true, mass(f, c, V), ""}; }
     catch (const std::exception& e) {return {(false), 0, e.what()}; }
 }
 

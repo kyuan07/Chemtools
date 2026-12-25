@@ -24,7 +24,7 @@ double si_units(const std::string& value, const std::string& expected_unit) {
         case 'M': return number * 1e6;
         case 'G': return number * 1e9;
         case 'T': return number * 1e12;
-        default: throw std::runtime_error(std::format("{} is not a valid prefix", prefix));
+        default: throw std::runtime_error(std::format("{} is not a valid prefix (nano to tera)", prefix));
     }    
 }
 

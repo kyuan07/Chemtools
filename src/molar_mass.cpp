@@ -71,7 +71,7 @@ double molar_mass(const std::string& m) {
         s.clear();
         gpend = false;
     };
-
+ 
 
     size_t dot = m.find_first_of("*.");
     if (dot != std::string::npos){

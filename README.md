@@ -108,15 +108,15 @@ Following grades of substances are listed in the database:
 
 HCl: 25%, 32%, 35%, 36%, 37%\
 H2SO4: 95%, 96%, 98%\
-HNO3: 65%,68%, 69%, 70%\
+HNO3: 65%, 68%, 69%, 70%\
 H3PO4: 75%, 85%\
-CH3COOH: 80%, 99,7%, 100%\
+CH3COOH: 80%, 99.7%, 100%\
 HCOOH: 98%\
 HF: 40%, 48%\
 HBr: 48%\
 HI: 57%\
 HClO4: 60%, 70%\
-NH3; 25%, 28%\
+NH3; 25%, 28%, 30%\
 KOH: 45%, 50%\
 NaOH: 30%, 32%, 50%\
 H2O2: 3%, 30%, 35%, 50%\

@@ -69,19 +69,48 @@ chmod u+x ./chemtools
 ```
 Then rerun the command to run it.
 
+### Python:
+Chemtools is also available as a Python library. It requires Python 3.10 or newer, on one of:
+- Linux (64-bit Intel/AMD)
+- Windows (64-bit Intel/AMD)
+
+To install the program as a python library, download Chemtools-Python.zip from the **Releases** page on Github.
+
+In the folder that you downloaded Chemtools-Python.zip into, unzip the folder. Then, in your terminal, run: 
+
+```bash
+#Replace FOLDER with the path that you downloaded to, e.g. ~/Downloads
+cd FOLDER
+pip install --no-index --find-links Chemtools-Python chemtools
+```
+If pip gives an `externally-managed-environment` error, install it inside a [virtual environment](https://docs.python.org/3/library/venv.html).
+
+Usage example:
+```python
+import chemtools as ct
+
+print(ct.molar_mass("H2O"))                             # 18.015 g/mol
+print(ct.concentration_to_mass("NaCl", "1M", "500mL"))  # 29.22 g
+print(ct.get_density("HCl", 37))                        # 1.184 g/cm3
+```
+
+Use `help(ct)` to see all the functions. Masses, volumes and concentrations are strings, and units are case-sensitive (`"mL"`, not `"ml"`).
+
 
 ## Database
 
-This program also contains a databse of different grades of substances and their densities. This is used for calculating the molarities and/or the stock volume needed to create a solution based off of w/w percentages. When using the terminal version of the program, if the given grade matches one in the database, the program should skip the input of density, on the web version, the density input can be left empty to use the saved data.
+This program also contains a database of different grades of substances and their densities. This is used for calculating the molarities and/or the stock volume needed to create a solution based off of w/w percentages. When using the terminal version of the program, if the given grade matches one in the database, the program should skip the input of density, on the web version, the density input can be left empty to use the saved data.
 
- Following grades of substances are listed in the database:
+Python users can look up any value listed in the database by simply using function get_density(formula, percentage).
 
-\
+Following grades of substances are listed in the database:
+
+
 HCl: 25%, 32%, 35%, 36%, 37%\
 H2SO4: 95%, 96%, 98%\
 HNO3: 65%,68%, 69%, 70%\
 H3PO4: 75%, 85%\
-AcOH: 80%, 99,7%, 100%\
+CH3COOH: 80%, 99,7%, 100%\
 HCOOH: 98%\
 HF: 40%, 48%\
 HBr: 48%\
@@ -89,11 +118,12 @@ HI: 57%\
 HClO4: 60%, 70%\
 NH3; 25%, 28%\
 KOH: 45%, 50%\
+NaOH: 30%, 32%, 50%\
 H2O2: 3%, 30%, 35%, 50%\
 CH2O: 37%
 
 
-The database can be altered by simply adding or removing lines from ```data/stock_densities.json```. Alteration of the json file requires a restart of the program, but not recompiling.
+On the terminal version of the program, the database can be altered by simply adding or removing lines from ```data/stock_densities.json```. Alteration of the json file requires a restart of the program, but not recompiling.
 
 ## License
 
